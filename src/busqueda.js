@@ -34,3 +34,50 @@ function buscarLinealIsbn(libros, isbn, estadistica = {}) {
   }
   return undefined;
 }
+
+// Devuelve el libro, o undefined. La entrada debe estar ordenada por ISBN.
+function buscarPorIsbn(ordenado, isbn, estadistica = {}) {
+  estadistica.comparaciones = 0;
+  let desde = 0, hasta = ordenado.length - 1;
+  while (desde <= hasta) {
+    const mitad = Math.floor((desde + hasta) / 2);
+    estadistica.comparaciones++;
+    const comparacion = compararIsbn(ordenado[mitad].isbn, isbn);
+    if (comparacion === 0) return ordenado[mitad];
+    if (comparacion < 0) desde = mitad + 1;
+    else hasta = mitad - 1;
+  }
+  return undefined;
+}
+
+function buscarPorIsbnRecursiva(ordenado, isbn, estadistica = {}) {
+  estadistica.comparaciones = 0;
+  function buscar(desde, hasta) {
+    if (desde > hasta) return undefined;
+    const mitad = Math.floor((desde + hasta) / 2);
+    estadistica.comparaciones++;
+    const comparacion = compararIsbn(ordenado[mitad].isbn, isbn);
+    if (comparacion === 0) return ordenado[mitad];
+    if (comparacion < 0) return buscar(mitad + 1, hasta);
+    return buscar(desde, mitad - 1);
+  }
+  return buscar(0, ordenado.length - 1);
+}
+
+// Lower bound: ante un empate, sigue explorando a la izquierda.
+function primeraPosicionIsbn(ordenado, isbn, estadistica = {}) {
+  estadistica.comparaciones = 0;
+  let desde = 0, hasta = ordenado.length;
+  while (desde < hasta) {
+    const mitad = Math.floor((desde + hasta) / 2);
+    estadistica.comparaciones++;
+    if (compararIsbn(ordenado[mitad].isbn, isbn) < 0) desde = mitad + 1;
+    else hasta = mitad;
+  }
+  if (desde === ordenado.length) return -1;
+  estadistica.comparaciones++;
+  return compararIsbn(ordenado[desde].isbn, isbn) === 0 ? desde : -1;
+}
+
+module.exports = { normalizar, compararIsbn, ordenarPorIsbn, buscarPorTitulo, buscarPorAutor, buscarPorPalabra,
+  buscarLinealIsbn, buscarPorIsbn, buscarPorIsbnRecursiva, buscarPorIsbnIterativa: buscarPorIsbn, primeraPosicionIsbn };
