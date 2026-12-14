@@ -1,3 +1,3 @@
-# libro-abierto-catalogo-i.a
+# Libro Abierto · Catálogo
 
-Semana 3 de Algoritmia 2. Implementación y guía de estudio con asistencia de IA.
+Proyecto de práctica de Algoritmia 2, Semana 3 (JavaScript y Node.js).

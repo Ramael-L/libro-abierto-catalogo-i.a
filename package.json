@@ -1,0 +1,8 @@
+{
+  "name": "libro-abierto-catalogo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Catálogo y laboratorio de Algoritmia 2, semana 3",
+  "scripts": {"start": "node src/catalogo.js", "laboratorio": "node src/laboratorio.js", "test": "node --test"},
+  "engines": {"node": ">=18"}
+}
