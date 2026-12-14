@@ -67,3 +67,46 @@ if (require.main === module) {
   console.table(laboratorioClasico());
 }
 module.exports = { medirOrden, prepararEstados, laboratorioClasico, estabilidad, clasicos };
+
+const { mergeSort, quickSort, compararIsbn } = { ...require('./ordenamiento'), ...require('./busqueda') };
+const { topKPorMerge, topKPorSeleccion } = require('./funcionalidades');
+const porIsbn = (a, b) => compararIsbn(a.isbn, b.isbn);
+
+function compararPivotes(n = 10000) {
+  const estados = prepararEstados(n, porIsbn);
+  return Object.entries({ aleatorio: estados.aleatorio, ordenado: estados.ordenado }).flatMap(([estado, libros]) =>
+    ['ultimo', 'aleatorio', 'mediana'].map(pivote =>
+      medirOrden('Quick ' + pivote, (a, cmp, d) => quickSort(a, cmp, d, pivote, crearAleatorio(2026)), libros, porIsbn, estado)));
+}
+
+function compararTopK(n = 10000, cantidades = [10, 5000]) {
+  const original = generarCatalogo(n);
+  return cantidades.flatMap(k => [['Merge', topKPorMerge], ['Selección parcial', topKPorSeleccion]].map(([algoritmo, ordenar]) => {
+    const datos = {};
+    const inicio = performance.now();
+    const resultado = ordenar(original, k, datos);
+    const ms = performance.now() - inicio;
+    if (resultado.length !== Math.min(k, n)) throw new Error('Tamaño incorrecto en Top-K');
+    return { n, k, algoritmo, ms: Number(ms.toFixed(3)), comparaciones: datos.comparaciones };
+  }));
+}
+
+function laboratorioFinal(tamanios = [1000, 10000, 100000]) {
+  return tamanios.flatMap(n => {
+    const muestra = generarCatalogo(n);
+    const avanzados = [['Merge', mergeSort], ['Quick mediana', quickSort]];
+    const cinco = [...clasicos.slice(1, 4), ...avanzados];
+    return (n <= 10000 ? cinco : avanzados).map(([nombre, algoritmo]) =>
+      medirOrden(nombre, algoritmo, muestra, porIsbn, 'aleatorio'));
+  });
+}
+
+if (require.main === module) {
+  console.log('Pivotes (ISBN únicos):');
+  console.table(compararPivotes());
+  console.log('Ranking:');
+  console.table(compararTopK());
+  console.log('Versión final:');
+  console.table(laboratorioFinal());
+}
+Object.assign(module.exports, { compararPivotes, compararTopK, laboratorioFinal });

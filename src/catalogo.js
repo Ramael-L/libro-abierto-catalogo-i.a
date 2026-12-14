@@ -36,3 +36,19 @@ function demoBusqueda() {
 if (require.main === module) demoBusqueda();
 
 module.exports = { compararBusquedas, demoBusqueda };
+
+function mostrarFuncionesFinales() {
+  const { compararAnio, mergeSort } = require('./ordenamiento');
+  const { topKPorMerge, prepararAutocompletado, autocompletar } = require('./funcionalidades');
+  const muestra = [...libros, ...generarCatalogo(12)];
+  console.log('Diez libros más prestados:');
+  console.table(topKPorMerge(muestra, 10));
+  const indice = prepararAutocompletado(muestra);
+  for (const prefijo of ['la', 'cie', 'xyz']) {
+    console.log('Prefijo', JSON.stringify(prefijo), '→', autocompletar(indice, prefijo, 8).map(l => l.titulo));
+  }
+  console.log('Exhibición por año:');
+  console.table(mergeSort(libros, compararAnio));
+}
+
+if (require.main === module) mostrarFuncionesFinales();
