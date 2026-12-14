@@ -18,10 +18,19 @@ function prepararEstados(n, comparar = compararAnio) {
   const ordenado = aleatorio.slice().sort(comparar);
   const casiOrdenado = ordenado.slice();
   const azar = crearAleatorio(37);
-  for (let i = 0; i < Math.floor(n * 0.02); i++) {
-    const j = Math.floor(azar() * n);
-    const k = Math.min(j + 1, n - 1);
-    [casiOrdenado[j], casiOrdenado[k]] = [casiOrdenado[k], casiOrdenado[j]];
+  // Elegir pares vecinos con claves distintas y sin solapamiento.
+  const vecinos = [];
+  for (let i = 1; i < n; i++) {
+    if (comparar(ordenado[i - 1], ordenado[i]) < 0) {
+      vecinos.push(i);
+      i++;
+    }
+  }
+  for (let i = 0, k = Math.min(vecinos.length, Math.floor(n * 0.02)); i < k; i++) {
+    const j = i + Math.floor(azar() * (vecinos.length - i));
+    [vecinos[i], vecinos[j]] = [vecinos[j], vecinos[i]];
+    const b = vecinos[i];
+    [casiOrdenado[b - 1], casiOrdenado[b]] = [casiOrdenado[b], casiOrdenado[b - 1]];
   }
   return { aleatorio, ordenado, invertido: ordenado.slice().reverse(), casiOrdenado };
 }
@@ -67,3 +76,46 @@ if (require.main === module) {
   console.table(laboratorioClasico());
 }
 module.exports = { medirOrden, prepararEstados, laboratorioClasico, estabilidad, clasicos };
+
+const { mergeSort, quickSort, compararIsbn } = { ...require('./ordenamiento'), ...require('./busqueda') };
+const { topKPorMerge, topKPorSeleccion } = require('./funcionalidades');
+const porIsbn = (a, b) => compararIsbn(a.isbn, b.isbn);
+
+function compararPivotes(n = 10000) {
+  const estados = prepararEstados(n, porIsbn);
+  return Object.entries({ aleatorio: estados.aleatorio, ordenado: estados.ordenado }).flatMap(([estado, libros]) =>
+    ['ultimo', 'aleatorio', 'mediana'].map(pivote =>
+      medirOrden('Quick ' + pivote, (a, cmp, d) => quickSort(a, cmp, d, pivote, crearAleatorio(2026)), libros, porIsbn, estado)));
+}
+
+function compararTopK(n = 10000, cantidades = [10, 5000]) {
+  const original = generarCatalogo(n);
+  return cantidades.flatMap(k => [['Merge', topKPorMerge], ['Selección parcial', topKPorSeleccion]].map(([algoritmo, ordenar]) => {
+    const datos = {};
+    const inicio = performance.now();
+    const resultado = ordenar(original, k, datos);
+    const ms = performance.now() - inicio;
+    if (resultado.length !== Math.min(k, n)) throw new Error('Tamaño incorrecto en Top-K');
+    return { n, k, algoritmo, ms: Number(ms.toFixed(3)), comparaciones: datos.comparaciones };
+  }));
+}
+
+function laboratorioFinal(tamanios = [1000, 10000, 100000]) {
+  return tamanios.flatMap(n => {
+    const muestra = generarCatalogo(n);
+    const avanzados = [['Merge', mergeSort], ['Quick mediana', quickSort]];
+    const cinco = [...clasicos.slice(1, 4), ...avanzados];
+    return (n <= 10000 ? cinco : avanzados).map(([nombre, algoritmo]) =>
+      medirOrden(nombre, algoritmo, muestra, porIsbn, 'aleatorio'));
+  });
+}
+
+if (require.main === module) {
+  console.log('Pivotes (ISBN únicos):');
+  console.table(compararPivotes());
+  console.log('Ranking:');
+  console.table(compararTopK());
+  console.log('Versión final:');
+  console.table(laboratorioFinal());
+}
+Object.assign(module.exports, { compararPivotes, compararTopK, laboratorioFinal });
