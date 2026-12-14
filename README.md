@@ -16,6 +16,11 @@ npm test                      # Pruebas automáticas
 
 El encabezado general del material menciona PSeInt. Esta entrega usa JavaScript porque los MiniRetos detallan archivos `.js` y validaciones con Node.js.
 
+## Estudiar y sustentar
+
+- [Guía paso a paso de los 12 MiniRetos](docs/GUIA_SEMANA_3.md)
+- [Auditoría de requisitos y evidencias](docs/AUDITORIA.md)
+
 ## Archivos
 
 | Archivo | Responsabilidad |
