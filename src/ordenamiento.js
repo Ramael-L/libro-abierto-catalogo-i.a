@@ -71,3 +71,11 @@ function insertionSort(libros, comparar = compararTitulo, datos = {}) {
   }
   return ordenado;
 }
+
+function estaOrdenado(libros, comparar) {
+  for (let i = 1; i < libros.length; i++) if (comparar(libros[i - 1], libros[i]) > 0) return false;
+  return true;
+}
+
+module.exports = { compararTitulo, compararAutor, compararAnio, compararPrestamos, bubbleSort, bubbleSortBasico,
+  selectionSort, insertionSort, estaOrdenado };
