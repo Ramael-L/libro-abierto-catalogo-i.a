@@ -79,3 +79,30 @@ function estaOrdenado(libros, comparar) {
 
 module.exports = { compararTitulo, compararAutor, compararAnio, compararPrestamos, bubbleSort, bubbleSortBasico,
   selectionSort, insertionSort, estaOrdenado };
+
+function mergeSort(libros, comparar = compararTitulo, datos = {}) {
+  const ordenado = libros.slice();
+  const auxiliar = Array(libros.length);
+  const medir = medidor(comparar, datos);
+  function dividir(desde, hasta) {
+    if (hasta - desde < 2) return;
+    const mitad = Math.floor((desde + hasta) / 2);
+    dividir(desde, mitad);
+    dividir(mitad, hasta);
+    let i = desde, j = mitad;
+    for (let k = desde; k < hasta; k++) {
+      // Ante empates, el elemento de la izquierda conserva su turno.
+      if (j === hasta || (i < mitad && medir(ordenado[i], ordenado[j]) <= 0)) auxiliar[k] = ordenado[i++];
+      else auxiliar[k] = ordenado[j++];
+      datos.escrituras++;
+    }
+    for (let k = desde; k < hasta; k++) {
+      ordenado[k] = auxiliar[k];
+      datos.escrituras++;
+    }
+  }
+  dividir(0, ordenado.length);
+  return ordenado;
+}
+
+module.exports.mergeSort = mergeSort;
