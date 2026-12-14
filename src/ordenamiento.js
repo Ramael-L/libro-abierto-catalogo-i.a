@@ -38,3 +38,36 @@ function bubbleSort(libros, comparar = compararTitulo, datos = {}, anticipar = t
 function bubbleSortBasico(libros, comparar = compararTitulo, datos = {}) {
   return bubbleSort(libros, comparar, datos, false);
 }
+
+function selectionSort(libros, comparar = compararTitulo, datos = {}) {
+  const ordenado = libros.slice();
+  const medir = medidor(comparar, datos);
+  for (let i = 0; i < ordenado.length - 1; i++) {
+    let menor = i;
+    for (let j = i + 1; j < ordenado.length; j++) {
+      if (medir(ordenado[j], ordenado[menor]) < 0) menor = j;
+    }
+    intercambiar(ordenado, i, menor, datos);
+  }
+  return ordenado;
+}
+
+function insertionSort(libros, comparar = compararTitulo, datos = {}) {
+  const ordenado = libros.slice();
+  const medir = medidor(comparar, datos);
+  for (let i = 1; i < ordenado.length; i++) {
+    const libro = ordenado[i];
+    let j = i - 1;
+    while (j >= 0 && medir(ordenado[j], libro) > 0) {
+      ordenado[j + 1] = ordenado[j];
+      datos.desplazamientos++;
+      datos.escrituras++;
+      j--;
+    }
+    if (j + 1 !== i) {
+      ordenado[j + 1] = libro;
+      datos.escrituras++;
+    }
+  }
+  return ordenado;
+}
