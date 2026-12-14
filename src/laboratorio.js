@@ -18,10 +18,19 @@ function prepararEstados(n, comparar = compararAnio) {
   const ordenado = aleatorio.slice().sort(comparar);
   const casiOrdenado = ordenado.slice();
   const azar = crearAleatorio(37);
-  for (let i = 0; i < Math.floor(n * 0.02); i++) {
-    const j = Math.floor(azar() * n);
-    const k = Math.min(j + 1, n - 1);
-    [casiOrdenado[j], casiOrdenado[k]] = [casiOrdenado[k], casiOrdenado[j]];
+  // Elegir pares vecinos con claves distintas y sin solapamiento.
+  const vecinos = [];
+  for (let i = 1; i < n; i++) {
+    if (comparar(ordenado[i - 1], ordenado[i]) < 0) {
+      vecinos.push(i);
+      i++;
+    }
+  }
+  for (let i = 0, k = Math.min(vecinos.length, Math.floor(n * 0.02)); i < k; i++) {
+    const j = i + Math.floor(azar() * (vecinos.length - i));
+    [vecinos[i], vecinos[j]] = [vecinos[j], vecinos[i]];
+    const b = vecinos[i];
+    [casiOrdenado[b - 1], casiOrdenado[b]] = [casiOrdenado[b], casiOrdenado[b - 1]];
   }
   return { aleatorio, ordenado, invertido: ordenado.slice().reverse(), casiOrdenado };
 }

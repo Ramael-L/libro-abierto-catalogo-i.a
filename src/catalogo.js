@@ -21,6 +21,21 @@ function compararBusquedas(nTodas = [100, 1000, 10000]) {
   return filas;
 }
 
+function resumirBusquedas(n) {
+  const ordenado = ordenarPorIsbn(generarCatalogo(n));
+  let suma = 0, mejor = Infinity, peor = 0;
+  const estadistica = {};
+  for (const libro of ordenado) {
+    buscarPorIsbn(ordenado, libro.isbn, estadistica);
+    const c = estadistica.comparaciones;
+    suma += c;
+    mejor = Math.min(mejor, c);
+    peor = Math.max(peor, c);
+  }
+  return { n, linealMejor: 1, linealPeor: n, linealMedia: (n + 1) / 2,
+    binariaMejor: mejor, binariaPeor: peor, binariaMedia: Number((suma / n).toFixed(3)) };
+}
+
 function demoBusqueda() {
   const ordenado = ordenarPorIsbn(libros);
   console.log('Título:', buscarPorTitulo(libros, '  deLIRIO  '));
@@ -28,6 +43,12 @@ function demoBusqueda() {
   console.log('Palabra:', buscarPorPalabra(libros, 'casa'));
   console.log('ISBN:', buscarPorIsbn(ordenado, '9789584295125'));
   console.table(compararBusquedas());
+  console.table([100, 1000, 10000].map(resumirBusquedas));
+  const repetidos = [{ isbn: '1' }, { isbn: '2' }, { isbn: '2' }, { isbn: '3' }];
+  const datos = {};
+  console.log('Primera ocurrencia de 2:', primeraPosicionIsbn(repetidos, '2', datos), datos);
+  console.log('Una binaria en [3, 2, 1] puede perder el 1:',
+    buscarPorIsbn([{ isbn: '3' }, { isbn: '2' }, { isbn: '1' }], '1'));
   if (process.argv.includes('--escalas')) {
     console.table(compararBusquedas([1000, 10000, 1000000]));
   }
@@ -35,7 +56,7 @@ function demoBusqueda() {
 
 if (require.main === module) demoBusqueda();
 
-module.exports = { compararBusquedas, demoBusqueda };
+module.exports = { compararBusquedas, resumirBusquedas, demoBusqueda };
 
 function mostrarFuncionesFinales() {
   const { compararAnio, mergeSort } = require('./ordenamiento');
