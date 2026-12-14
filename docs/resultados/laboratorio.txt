@@ -1,0 +1,129 @@
+┌─────────┬─────────────────────┬─────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────────────────────────────────────────────┐
+│ (index) │ algoritmo           │ soloAutor                                                                   │ doblePasada                                                                 │
+├─────────┼─────────────────────┼─────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┤
+│ 0       │ 'Bubble sin salida' │ 'Delirio | Dulce compañía | La novia oscura | Cobro de sangre | Buda Blues' │ 'Delirio | Dulce compañía | La novia oscura | Buda Blues | Cobro de sangre' │
+│ 1       │ 'Bubble con salida' │ 'Delirio | Dulce compañía | La novia oscura | Cobro de sangre | Buda Blues' │ 'Delirio | Dulce compañía | La novia oscura | Buda Blues | Cobro de sangre' │
+│ 2       │ 'Selection'         │ 'Delirio | Dulce compañía | La novia oscura | Buda Blues | Cobro de sangre' │ 'Delirio | Dulce compañía | La novia oscura | Cobro de sangre | Buda Blues' │
+│ 3       │ 'Insertion'         │ 'Delirio | Dulce compañía | La novia oscura | Cobro de sangre | Buda Blues' │ 'Delirio | Dulce compañía | La novia oscura | Buda Blues | Cobro de sangre' │
+└─────────┴─────────────────────┴─────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────────────────────────────────────────────┘
+┌─────────┬──────┬────────────────┬───────────────────────┬────────┬───────────────┬──────────────┬─────────────────┬────────────┬──────────┐
+│ (index) │ n    │ estado         │ algoritmo             │ ms     │ comparaciones │ intercambios │ desplazamientos │ escrituras │ ordenado │
+├─────────┼──────┼────────────────┼───────────────────────┼────────┼───────────────┼──────────────┼─────────────────┼────────────┼──────────┤
+│ 0       │ 500  │ 'aleatorio'    │ 'Bubble sin salida'   │ 10.599 │ 124750        │ 60623        │ 0               │ 121246     │ true     │
+│ 1       │ 500  │ 'aleatorio'    │ 'Bubble con salida'   │ 3.494  │ 124735        │ 60623        │ 0               │ 121246     │ true     │
+│ 2       │ 500  │ 'aleatorio'    │ 'Selection'           │ 3.543  │ 124750        │ 492          │ 0               │ 984        │ true     │
+│ 3       │ 500  │ 'aleatorio'    │ 'Insertion'           │ 2.191  │ 61120         │ 0            │ 60623           │ 61112      │ true     │
+│ 4       │ 500  │ 'aleatorio'    │ 'Nativo (referencia)' │ 0.422  │               │              │                 │            │ true     │
+│ 5       │ 500  │ 'ordenado'     │ 'Bubble sin salida'   │ 2.262  │ 124750        │ 0            │ 0               │ 0          │ true     │
+│ 6       │ 500  │ 'ordenado'     │ 'Bubble con salida'   │ 0.009  │ 499           │ 0            │ 0               │ 0          │ true     │
+│ 7       │ 500  │ 'ordenado'     │ 'Selection'           │ 0.756  │ 124750        │ 0            │ 0               │ 0          │ true     │
+│ 8       │ 500  │ 'ordenado'     │ 'Insertion'           │ 0.024  │ 499           │ 0            │ 0               │ 0          │ true     │
+│ 9       │ 500  │ 'ordenado'     │ 'Nativo (referencia)' │ 0.012  │               │              │                 │            │ true     │
+│ 10      │ 500  │ 'invertido'    │ 'Bubble sin salida'   │ 2.234  │ 124750        │ 123753       │ 0               │ 247506     │ true     │
+│ 11      │ 500  │ 'invertido'    │ 'Bubble con salida'   │ 1.904  │ 124750        │ 123753       │ 0               │ 247506     │ true     │
+│ 12      │ 500  │ 'invertido'    │ 'Selection'           │ 1.385  │ 124750        │ 336          │ 0               │ 672        │ true     │
+│ 13      │ 500  │ 'invertido'    │ 'Insertion'           │ 1.673  │ 124128        │ 0            │ 123753          │ 124248     │ true     │
+│ 14      │ 500  │ 'invertido'    │ 'Nativo (referencia)' │ 0.057  │               │              │                 │            │ true     │
+│ 15      │ 500  │ 'casiOrdenado' │ 'Bubble sin salida'   │ 1.299  │ 124750        │ 10           │ 0               │ 20         │ true     │
+│ 16      │ 500  │ 'casiOrdenado' │ 'Bubble con salida'   │ 0.007  │ 997           │ 10           │ 0               │ 20         │ true     │
+│ 17      │ 500  │ 'casiOrdenado' │ 'Selection'           │ 1.784  │ 124750        │ 10           │ 0               │ 20         │ true     │
+│ 18      │ 500  │ 'casiOrdenado' │ 'Insertion'           │ 0.043  │ 509           │ 0            │ 10              │ 20         │ true     │
+│ 19      │ 500  │ 'casiOrdenado' │ 'Nativo (referencia)' │ 0.023  │               │              │                 │            │ true     │
+│ 20      │ 1000 │ 'aleatorio'    │ 'Bubble sin salida'   │ 4.731  │ 499500        │ 255433       │ 0               │ 510866     │ true     │
+│ 21      │ 1000 │ 'aleatorio'    │ 'Bubble con salida'   │ 3.867  │ 498870        │ 255433       │ 0               │ 510866     │ true     │
+│ 22      │ 1000 │ 'aleatorio'    │ 'Selection'           │ 3.734  │ 499500        │ 985          │ 0               │ 1970       │ true     │
+│ 23      │ 1000 │ 'aleatorio'    │ 'Insertion'           │ 2.07   │ 256430        │ 0            │ 255433          │ 256412     │ true     │
+│ 24      │ 1000 │ 'aleatorio'    │ 'Nativo (referencia)' │ 0.17   │               │              │                 │            │ true     │
+│ 25      │ 1000 │ 'ordenado'     │ 'Bubble sin salida'   │ 4.506  │ 499500        │ 0            │ 0               │ 0          │ true     │
+│ 26      │ 1000 │ 'ordenado'     │ 'Bubble con salida'   │ 0.007  │ 999           │ 0            │ 0               │ 0          │ true     │
+│ 27      │ 1000 │ 'ordenado'     │ 'Selection'           │ 3.538  │ 499500        │ 0            │ 0               │ 0          │ true     │
+│ 28      │ 1000 │ 'ordenado'     │ 'Insertion'           │ 0.008  │ 999           │ 0            │ 0               │ 0          │ true     │
+│ 29      │ 1000 │ 'ordenado'     │ 'Nativo (referencia)' │ 0.017  │               │              │                 │            │ true     │
+│ 30      │ 1000 │ 'invertido'    │ 'Bubble sin salida'   │ 5.523  │ 499500        │ 495562       │ 0               │ 991124     │ true     │
+│ 31      │ 1000 │ 'invertido'    │ 'Bubble con salida'   │ 5.973  │ 499494        │ 495562       │ 0               │ 991124     │ true     │
+│ 32      │ 1000 │ 'invertido'    │ 'Selection'           │ 3.191  │ 499500        │ 728          │ 0               │ 1456       │ true     │
+│ 33      │ 1000 │ 'invertido'    │ 'Insertion'           │ 4.448  │ 496435        │ 0            │ 495562          │ 496551     │ true     │
+│ 34      │ 1000 │ 'invertido'    │ 'Nativo (referencia)' │ 0.113  │               │              │                 │            │ true     │
+│ 35      │ 1000 │ 'casiOrdenado' │ 'Bubble sin salida'   │ 3.145  │ 499500        │ 20           │ 0               │ 40         │ true     │
+│ 36      │ 1000 │ 'casiOrdenado' │ 'Bubble con salida'   │ 0.014  │ 1997          │ 20           │ 0               │ 40         │ true     │
+│ 37      │ 1000 │ 'casiOrdenado' │ 'Selection'           │ 3.286  │ 499500        │ 20           │ 0               │ 40         │ true     │
+│ 38      │ 1000 │ 'casiOrdenado' │ 'Insertion'           │ 0.009  │ 1019          │ 0            │ 20              │ 40         │ true     │
+│ 39      │ 1000 │ 'casiOrdenado' │ 'Nativo (referencia)' │ 0.027  │               │              │                 │            │ true     │
+│ 40      │ 2000 │ 'aleatorio'    │ 'Bubble sin salida'   │ 23.718 │ 1999000       │ 987072       │ 0               │ 1974144    │ true     │
+│ 41      │ 2000 │ 'aleatorio'    │ 'Bubble con salida'   │ 19.907 │ 1995597       │ 987072       │ 0               │ 1974144    │ true     │
+│ 42      │ 2000 │ 'aleatorio'    │ 'Selection'           │ 14.563 │ 1999000       │ 1977         │ 0               │ 3954       │ true     │
+│ 43      │ 2000 │ 'aleatorio'    │ 'Insertion'           │ 7.684  │ 989065        │ 0            │ 987072          │ 989046     │ true     │
+│ 44      │ 2000 │ 'aleatorio'    │ 'Nativo (referencia)' │ 0.437  │               │              │                 │            │ true     │
+│ 45      │ 2000 │ 'ordenado'     │ 'Bubble sin salida'   │ 15.88  │ 1999000       │ 0            │ 0               │ 0          │ true     │
+│ 46      │ 2000 │ 'ordenado'     │ 'Bubble con salida'   │ 0.016  │ 1999          │ 0            │ 0               │ 0          │ true     │
+│ 47      │ 2000 │ 'ordenado'     │ 'Selection'           │ 13.017 │ 1999000       │ 0            │ 0               │ 0          │ true     │
+│ 48      │ 2000 │ 'ordenado'     │ 'Insertion'           │ 0.016  │ 1999          │ 0            │ 0               │ 0          │ true     │
+│ 49      │ 2000 │ 'ordenado'     │ 'Nativo (referencia)' │ 0.039  │               │              │                 │            │ true     │
+│ 50      │ 2000 │ 'invertido'    │ 'Bubble sin salida'   │ 19.31  │ 1999000       │ 1983282      │ 0               │ 3966564    │ true     │
+│ 51      │ 2000 │ 'invertido'    │ 'Bubble con salida'   │ 17.74  │ 1998934       │ 1983282      │ 0               │ 3966564    │ true     │
+│ 52      │ 2000 │ 'invertido'    │ 'Selection'           │ 14.116 │ 1999000       │ 1434         │ 0               │ 2868       │ true     │
+│ 53      │ 2000 │ 'invertido'    │ 'Insertion'           │ 15.16  │ 1985155       │ 0            │ 1983282         │ 1985263    │ true     │
+│ 54      │ 2000 │ 'invertido'    │ 'Nativo (referencia)' │ 0.192  │               │              │                 │            │ true     │
+│ 55      │ 2000 │ 'casiOrdenado' │ 'Bubble sin salida'   │ 12.523 │ 1999000       │ 40           │ 0               │ 80         │ true     │
+│ 56      │ 2000 │ 'casiOrdenado' │ 'Bubble con salida'   │ 0.026  │ 3997          │ 40           │ 0               │ 80         │ true     │
+│ 57      │ 2000 │ 'casiOrdenado' │ 'Selection'           │ 13.444 │ 1999000       │ 40           │ 0               │ 80         │ true     │
+│ 58      │ 2000 │ 'casiOrdenado' │ 'Insertion'           │ 0.016  │ 2039          │ 0            │ 40              │ 80         │ true     │
+│ 59      │ 2000 │ 'casiOrdenado' │ 'Nativo (referencia)' │ 0.071  │               │              │                 │            │ true     │
+│ 60      │ 4000 │ 'aleatorio'    │ 'Bubble sin salida'   │ 82.098 │ 7998000       │ 3935535      │ 0               │ 7871070    │ true     │
+│ 61      │ 4000 │ 'aleatorio'    │ 'Bubble con salida'   │ 75.363 │ 7996404       │ 3935535      │ 0               │ 7871070    │ true     │
+│ 62      │ 4000 │ 'aleatorio'    │ 'Selection'           │ 54.467 │ 7998000       │ 3955         │ 0               │ 7910       │ true     │
+│ 63      │ 4000 │ 'aleatorio'    │ 'Insertion'           │ 34.222 │ 3939529       │ 0            │ 3935535         │ 3939488    │ true     │
+│ 64      │ 4000 │ 'aleatorio'    │ 'Nativo (referencia)' │ 1.021  │               │              │                 │            │ true     │
+│ 65      │ 4000 │ 'ordenado'     │ 'Bubble sin salida'   │ 55.037 │ 7998000       │ 0            │ 0               │ 0          │ true     │
+│ 66      │ 4000 │ 'ordenado'     │ 'Bubble con salida'   │ 0.078  │ 3999          │ 0            │ 0               │ 0          │ true     │
+│ 67      │ 4000 │ 'ordenado'     │ 'Selection'           │ 62.336 │ 7998000       │ 0            │ 0               │ 0          │ true     │
+│ 68      │ 4000 │ 'ordenado'     │ 'Insertion'           │ 0.049  │ 3999          │ 0            │ 0               │ 0          │ true     │
+│ 69      │ 4000 │ 'ordenado'     │ 'Nativo (referencia)' │ 0.097  │               │              │                 │            │ true     │
+│ 70      │ 4000 │ 'invertido'    │ 'Bubble sin salida'   │ 79.55  │ 7998000       │ 7934671      │ 0               │ 15869342   │ true     │
+│ 71      │ 4000 │ 'invertido'    │ 'Bubble con salida'   │ 71.095 │ 7997700       │ 7934671      │ 0               │ 15869342   │ true     │
+│ 72      │ 4000 │ 'invertido'    │ 'Selection'           │ 56.174 │ 7998000       │ 3028         │ 0               │ 6056       │ true     │
+│ 73      │ 4000 │ 'invertido'    │ 'Insertion'           │ 62.536 │ 7938544       │ 0            │ 7934671         │ 7938630    │ true     │
+│ 74      │ 4000 │ 'invertido'    │ 'Nativo (referencia)' │ 0.441  │               │              │                 │            │ true     │
+│ 75      │ 4000 │ 'casiOrdenado' │ 'Bubble sin salida'   │ 53.688 │ 7998000       │ 80           │ 0               │ 160        │ true     │
+│ 76      │ 4000 │ 'casiOrdenado' │ 'Bubble con salida'   │ 0.077  │ 7997          │ 80           │ 0               │ 160        │ true     │
+│ 77      │ 4000 │ 'casiOrdenado' │ 'Selection'           │ 53.66  │ 7998000       │ 80           │ 0               │ 160        │ true     │
+│ 78      │ 4000 │ 'casiOrdenado' │ 'Insertion'           │ 0.052  │ 4079          │ 0            │ 80              │ 160        │ true     │
+│ 79      │ 4000 │ 'casiOrdenado' │ 'Nativo (referencia)' │ 0.138  │               │              │                 │            │ true     │
+└─────────┴──────┴────────────────┴───────────────────────┴────────┴───────────────┴──────────────┴─────────────────┴────────────┴──────────┘
+Pivotes (ISBN únicos):
+┌─────────┬───────┬─────────────┬───────────────────┬─────────┬───────────────┬──────────────┬─────────────────┬────────────┬──────────┐
+│ (index) │ n     │ estado      │ algoritmo         │ ms      │ comparaciones │ intercambios │ desplazamientos │ escrituras │ ordenado │
+├─────────┼───────┼─────────────┼───────────────────┼─────────┼───────────────┼──────────────┼─────────────────┼────────────┼──────────┤
+│ 0       │ 10000 │ 'aleatorio' │ 'Quick ultimo'    │ 16.626  │ 146066        │ 70163        │ 0               │ 140326     │ true     │
+│ 1       │ 10000 │ 'aleatorio' │ 'Quick aleatorio' │ 10.171  │ 154746        │ 79357        │ 0               │ 158714     │ true     │
+│ 2       │ 10000 │ 'aleatorio' │ 'Quick mediana'   │ 10.745  │ 154293        │ 82299        │ 0               │ 164598     │ true     │
+│ 3       │ 10000 │ 'ordenado'  │ 'Quick ultimo'    │ 832.519 │ 49995000      │ 0            │ 0               │ 0          │ true     │
+│ 4       │ 10000 │ 'ordenado'  │ 'Quick aleatorio' │ 4.557   │ 165508        │ 10024        │ 0               │ 20048      │ true     │
+│ 5       │ 10000 │ 'ordenado'  │ 'Quick mediana'   │ 4.81    │ 125439        │ 11808        │ 0               │ 23616      │ true     │
+└─────────┴───────┴─────────────┴───────────────────┴─────────┴───────────────┴──────────────┴─────────────────┴────────────┴──────────┘
+Ranking:
+┌─────────┬───────┬──────┬─────────────────────┬─────────┬───────────────┐
+│ (index) │ n     │ k    │ algoritmo           │ ms      │ comparaciones │
+├─────────┼───────┼──────┼─────────────────────┼─────────┼───────────────┤
+│ 0       │ 10000 │ 10   │ 'Merge'             │ 6.213   │ 120539        │
+│ 1       │ 10000 │ 10   │ 'Selección parcial' │ 4.996   │ 99945         │
+│ 2       │ 10000 │ 5000 │ 'Merge'             │ 7.894   │ 120539        │
+│ 3       │ 10000 │ 5000 │ 'Selección parcial' │ 106.912 │ 37497500      │
+└─────────┴───────┴──────┴─────────────────────┴─────────┴───────────────┘
+Versión final:
+┌─────────┬────────┬─────────────┬─────────────────────┬──────────┬───────────────┬──────────────┬─────────────────┬────────────┬──────────┐
+│ (index) │ n      │ estado      │ algoritmo           │ ms       │ comparaciones │ intercambios │ desplazamientos │ escrituras │ ordenado │
+├─────────┼────────┼─────────────┼─────────────────────┼──────────┼───────────────┼──────────────┼─────────────────┼────────────┼──────────┤
+│ 0       │ 1000   │ 'aleatorio' │ 'Bubble con salida' │ 13.075   │ 499269        │ 249871       │ 0               │ 499742     │ true     │
+│ 1       │ 1000   │ 'aleatorio' │ 'Selection'         │ 10.647   │ 499500        │ 993          │ 0               │ 1986       │ true     │
+│ 2       │ 1000   │ 'aleatorio' │ 'Insertion'         │ 5.738    │ 250862        │ 0            │ 249871          │ 250861     │ true     │
+│ 3       │ 1000   │ 'aleatorio' │ 'Merge'             │ 0.348    │ 8714          │ 0            │ 0               │ 19952      │ true     │
+│ 4       │ 1000   │ 'aleatorio' │ 'Quick mediana'     │ 0.625    │ 10552         │ 4607         │ 0               │ 9214       │ true     │
+│ 5       │ 10000  │ 'aleatorio' │ 'Bubble con salida' │ 1332.835 │ 49985820      │ 24746277     │ 0               │ 49492554   │ true     │
+│ 6       │ 10000  │ 'aleatorio' │ 'Selection'         │ 1277.157 │ 49995000      │ 9987         │ 0               │ 19974      │ true     │
+│ 7       │ 10000  │ 'aleatorio' │ 'Insertion'         │ 579.967  │ 24756263      │ 0            │ 24746277        │ 24756268   │ true     │
+│ 8       │ 10000  │ 'aleatorio' │ 'Merge'             │ 5.598    │ 120519        │ 0            │ 0               │ 267232     │ true     │
+│ 9       │ 10000  │ 'aleatorio' │ 'Quick mediana'     │ 11.714   │ 154293        │ 82299        │ 0               │ 164598     │ true     │
+│ 10      │ 100000 │ 'aleatorio' │ 'Merge'             │ 86.191   │ 1536409       │ 0            │ 0               │ 3337856    │ true     │
+│ 11      │ 100000 │ 'aleatorio' │ 'Quick mediana'     │ 120.142  │ 1903916       │ 910272       │ 0               │ 1820544    │ true     │
+└─────────┴────────┴─────────────┴─────────────────────┴──────────┴───────────────┴──────────────┴─────────────────┴────────────┴──────────┘
